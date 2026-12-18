@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bandingkan Buku</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <button type="button" id="themeBtn">Gelap</button>
+
+  <section class="hero">
+    <div class="topbar-info">Althaf Tristan M / 103012500094 - Rakha Rizqullah Siregar / 103012500029 - IF-49-10</div>
+    <div class="app">
+      <div class="templates">
+        <button type="button" class="tpl-btn" id="btnBest">Best Case</button>
+        <button type="button" class="tpl-btn" id="btnAvg">Random</button>
+        <button type="button" class="tpl-btn" id="btnWorst">Worst Case</button>
+      </div>
+
+      <div class="panes">
+        <div class="box" id="box1">
+          <select id="select1"></select>
+          <textarea id="text1" placeholder="Pilih buku dari dropdown di atas, drag &amp; drop file .txt, atau ketik teks..."></textarea>
+          <div class="char-count" id="count1">0 / 10.000 karakter</div>
+        </div>
+
+        <div class="box" id="box2">
+          <select id="select2"></select>
+          <textarea id="text2" placeholder="Pilih buku dari dropdown di atas, drag &amp; drop file .txt, atau ketik teks..."></textarea>
+          <div class="char-count" id="count2">0 / 10.000 karakter</div>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <div class="mode-group">
+          <button type="button" class="mode-btn active" data-mode="both">Keduanya</button>
+          <button type="button" class="mode-btn" data-mode="iter">Iteratif</button>
+          <button type="button" class="mode-btn" data-mode="rec">Rekursif</button>
+        </div>
+        <button id="compareBtn">Bandingkan</button>
+        <div class="result" id="result"></div>
+        <div class="time-row">
+          <div class="time-box" id="timeIter"></div>
+          <div class="time-box" id="timeRec"></div>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="scroll-hint" id="scrollHint" title="Lihat tabel & grafik di bawah" aria-label="Scroll ke bawah">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </button>
+  </section>
+
+  <section class="below" id="belowSection">
+    <div class="below-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Histori Perbandingan</h2>
+          <button type="button" class="mini-btn" id="clearBtn">Hapus</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Karakter (Kiri vs Kanan)</th>
+                <th>Sama</th>
+                <th>Iteratif</th>
+                <th>Rekursif</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr><td colspan="5" style="text-align:center; color:#a1a1aa; font-family:inherit; padding:24px 8px;">Belum ada perbandingan.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Grafik Running Time</h2>
+            <div class="legend">
+              <span class="legend-item"><span class="legend-dot dot-iter"></span>Iteratif</span>
+              <span class="legend-item"><span class="legend-dot dot-rec"></span>Rekursif</span>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="historyChart"></canvas>
+            <div class="tooltip" id="chartTooltip"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Grafik Histori</h2>
+            <div class="legend">
+              <span class="legend-item"><span class="legend-dot dot-iter"></span>Iteratif</span>
+              <span class="legend-item"><span class="legend-dot dot-rec"></span>Rekursif</span>
+            </div>
+          </div>
+          <div class="bar-scroll" id="barScroll">
+            <canvas id="historyBarChart"></canvas>
+            <div class="tooltip" id="barTooltip"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>
